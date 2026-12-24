@@ -7,19 +7,38 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+function getCsrfToken() {
+    const meta = document.querySelector('meta[name="csrf-token"]');
+    return meta ? meta.getAttribute('content') : '';
+}
+
 // Mood Selector API Call
 function addMood(value) {
     fetch('/api/mood', {
         method: 'POST',
         headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
         },
         body: JSON.stringify({ value: value })
     })
-    .then(response => response.json())
+    .then(async response => {
+        if (response.status === 401) {
+            window.location.href = '/login';
+            return null;
+        }
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            throw new Error(data.error || 'Unable to save mood right now.');
+        }
+        return data;
+    })
     .then(data => {
-        if(data.success) {
+        if (data && data.success) {
             window.location.reload();
         }
+    })
+    .catch(err => {
+        console.error('Mood save failed:', err);
     });
 }

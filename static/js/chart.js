@@ -3,8 +3,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!ctx) return;
 
     fetch('/api/mood/chart')
-        .then(response => response.json())
+        .then(response => {
+            if (response.status === 401) {
+                window.location.href = '/login';
+                return null;
+            }
+            if (!response.ok) {
+                throw new Error('Unable to load mood chart data.');
+            }
+            return response.json();
+        })
         .then(data => {
+            if (!data) return;
             new Chart(ctx, {
                 type: 'line',
                 data: {
@@ -39,5 +49,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 }
             });
+        })
+        .catch(err => {
+            console.error('Mood chart failed to load:', err);
         });
 });

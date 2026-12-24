@@ -9,9 +9,9 @@
             </div>
         </div>
         <div class="chat-input-wrapper mt-4">
-            <input type="text" id="chatInput" placeholder="Type your message..."
+            <input type="text" id="chatInput" placeholder="Type your message..." maxlength="4000"
                 onkeypress="if(event.key === 'Enter') sendMessage()">
-            <button onclick="sendMessage()" class="btn btn-primary">Send</button>
+            <button id="chatSendBtn" onclick="sendMessage()" class="btn btn-primary">Send</button>
         </div>
     </div>
 </div>
@@ -20,8 +20,9 @@
 <script>
     function sendMessage() {
         const input = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('chatSendBtn');
         const message = input.value.trim();
-        if (!message) return;
+        if (!message || sendBtn.disabled) return;
 
         const chatWindow = document.getElementById('chatWindow');
         const userDiv = document.createElement('div');
@@ -30,6 +31,8 @@
         chatWindow.appendChild(userDiv);
 
         input.value = '';
+        input.disabled = true;
+        sendBtn.disabled = true;
         chatWindow.scrollTop = chatWindow.scrollHeight;
 
         const botDiv = document.createElement('div');
@@ -38,21 +41,44 @@
         chatWindow.appendChild(botDiv);
         chatWindow.scrollTop = chatWindow.scrollHeight;
 
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
         fetch('/api/chat', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
             },
             body: JSON.stringify({ message: message })
         })
-            .then(response => response.json())
+            .then(async response => {
+                if (response.status === 401) {
+                    window.location.href = '/login';
+                    return null;
+                }
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to connect to AI.');
+                }
+                return data;
+            })
             .then(data => {
+                if (!data) return;
                 botDiv.innerHTML = '';
-                botDiv.textContent = data.response;
+                botDiv.textContent = data.response || 'No response received.';
                 chatWindow.scrollTop = chatWindow.scrollHeight;
             })
             .catch(err => {
-                botDiv.innerHTML = '<span style="color: red;">Failed to connect to AI.</span>';
+                botDiv.innerHTML = '';
+                const errSpan = document.createElement('span');
+                errSpan.style.color = 'red';
+                errSpan.textContent = err.message || 'Failed to connect to AI.';
+                botDiv.appendChild(errSpan);
+            })
+            .finally(() => {
+                input.disabled = false;
+                sendBtn.disabled = false;
+                input.focus();
             });
     }
 </script>

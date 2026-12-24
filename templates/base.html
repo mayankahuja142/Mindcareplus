@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>MindCare+ | Premium Mental Health App</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {% block head_scripts %}{% endblock %}
 </head>
 <body>
     <div class="layout">
@@ -17,7 +18,10 @@
                 <a href="{{ url_for('journal.journal_page') }}">📓 Journal</a>
                 <a href="{{ url_for('chatbot.chat') }}">🤖 AI Chatbot</a>
                 <a href="{{ url_for('breathing') }}">🌬️ Breathing</a>
-                <a href="{{ url_for('auth.logout') }}" style="margin-top: auto; color: red;">🚪 Logout</a>
+                <form method="POST" action="{{ url_for('auth.logout') }}" class="logout-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="logout-btn">🚪 Logout</button>
+                </form>
             </nav>
         </div>
         {% endif %}

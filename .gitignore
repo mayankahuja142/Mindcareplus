@@ -1,4 +1,22 @@
+# Environment files
 .env
+.env.*
+!.env.example
+
+# Python bytecode & caches
 __pycache__/
-instance/
+*.py[cod]
+*$py.class
+
+# Virtual environments
 venv/
+.venv/
+
+# Local SQLite databases & instance folder
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Vercel local artifacts
+.vercel/

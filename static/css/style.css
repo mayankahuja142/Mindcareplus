@@ -120,9 +120,30 @@ body {
     font-weight: 500;
 }
 
-.sidebar nav a:hover {
+.sidebar nav a:hover,
+.sidebar nav .logout-btn:hover {
     background: rgba(255,255,255,0.3);
     color: var(--primary-color);
+}
+
+.sidebar nav .logout-form {
+    margin-top: auto;
+}
+
+.sidebar nav .logout-btn {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 500;
+    color: red;
+    padding: 12px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
 }
 
 .main-content {
