@@ -8,7 +8,7 @@ Configure these in **Vercel Project Settings → Environment Variables** (never 
 
 | Name | Required | Purpose | Notes |
 |---|---|---|---|
-| `GROQ_API_KEY` | Yes (for AI chat) | Groq API key | Preserves existing Groq integration (`https://api.groq.com/openai/v1`, `llama-3.1-8b-instant`) |
+| `GROQ_API_KEY` | Yes (for AI chat) | Groq API key | Preserves existing Groq integration (`https://api.groq.com/openai/v1`, `openai/gpt-oss-20b`) |
 | `SECRET_KEY` | Yes | Flask session signing key | Generate a fresh CSPRNG value: `python -c "import secrets; print(secrets.token_hex(32))"` |
 | `DATABASE_URL` | Yes | Fresh PostgreSQL connection string | Use the provider's **pooled** URL for serverless; `postgres://` and `postgresql://` are automatically normalized to `postgresql+psycopg://` with `sslmode=require` on remote hosts |
 | `APP_ENV` | Optional | Set `production` on Render | Vercel sets `VERCEL=1` automatically, which enables production mode |
@@ -16,7 +16,7 @@ Configure these in **Vercel Project Settings → Environment Variables** (never 
 | `SESSION_COOKIE_SECURE` | Optional | Default `true` in production | Enforces HTTPS-only session cookies |
 | `CSRF_ENABLED` | Optional | Default `true` | Do not disable in production |
 | `DB_USE_NULL_POOL` | Optional | Default `false` | Set `true` only if using an unpooled direct Postgres connection with high concurrency |
-| `GROQ_MODEL` | Optional | Default `llama-3.1-8b-instant` | Override Groq model name if needed |
+| `GROQ_MODEL` | Optional | Default `openai/gpt-oss-20b` | Override Groq model name if needed |
 | `GROQ_TIMEOUT` | Optional | Default `25.0` | Timeout in seconds (must stay below `maxDuration: 30` in `vercel.json`) |
 | `GROQ_MAX_RETRIES` | Optional | Default `1` | Retry cap for transient Groq API errors |
 

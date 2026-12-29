@@ -8,7 +8,7 @@ from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
 logger = logging.getLogger(__name__)
 
 DEFAULT_GROQ_BASE_URL = "https://api.groq.com/openai/v1"
-DEFAULT_GROQ_MODEL = "llama-3.1-8b-instant"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b"
 DEFAULT_GROQ_TIMEOUT = 25.0
 DEFAULT_GROQ_MAX_RETRIES = 1
 

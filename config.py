@@ -110,6 +110,6 @@ class Config:
     # Groq AI configuration (OpenAI-compatible endpoint)
     GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
     GROQ_BASE_URL = os.environ.get("GROQ_BASE_URL") or "https://api.groq.com/openai/v1"
-    GROQ_MODEL = os.environ.get("GROQ_MODEL") or "llama-3.1-8b-instant"
+    GROQ_MODEL = os.environ.get("GROQ_MODEL") or "openai/gpt-oss-20b"
     GROQ_TIMEOUT = float(os.environ.get("GROQ_TIMEOUT") or "25.0")
     GROQ_MAX_RETRIES = int(os.environ.get("GROQ_MAX_RETRIES") or "1")

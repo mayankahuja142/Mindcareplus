@@ -43,7 +43,7 @@ class TestConfig(Config):
     CSRF_ENABLED = True
     GROQ_API_KEY = "mock-groq-key-do-not-use"
     GROQ_BASE_URL = "https://api.groq.com/openai/v1"
-    GROQ_MODEL = "llama-3.1-8b-instant"
+    GROQ_MODEL = "openai/gpt-oss-20b"
     GROQ_TIMEOUT = 25.0
     GROQ_MAX_RETRIES = 1
 
@@ -447,7 +447,8 @@ class MindCarePlusAppTests(unittest.TestCase):
             max_retries=1,
         )
         create_kwargs = mock_client.chat.completions.create.call_args.kwargs
-        self.assertEqual(create_kwargs["model"], DEFAULT_GROQ_MODEL)
+        self.assertEqual(DEFAULT_GROQ_MODEL, "openai/gpt-oss-20b")
+        self.assertEqual(create_kwargs["model"], "openai/gpt-oss-20b")
         self.assertEqual(create_kwargs["messages"][0]["role"], "system")
         self.assertEqual(
             create_kwargs["messages"][1],
